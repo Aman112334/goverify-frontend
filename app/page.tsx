@@ -8,7 +8,8 @@ export default function GoVerifyDashboard() {
   const [result, setResult] = useState<'idle' | 'authentic' | 'forged'>('idle');
   const [resultDetails, setResultDetails] = useState<string>('');
   const [anomalyScore, setAnomalyScore] = useState<number | null>(null);
-const [heatmapImage, setHeatmapImage] = useState<string | null>(null);
+  const [extractedText, setExtractedText] = useState<string | null>(null);
+  const [heatmapImage, setHeatmapImage] = useState<string | null>(null);
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       setFile(e.target.files[0]);
@@ -38,6 +39,7 @@ const [heatmapImage, setHeatmapImage] = useState<string | null>(null);
       setResultDetails(data.details);
       setAnomalyScore(data.score);
       setHeatmapImage(data.heatmap);
+      setExtractedText(data.extracted_text);
       
       
     } catch (error) {
@@ -132,7 +134,13 @@ const [heatmapImage, setHeatmapImage] = useState<string | null>(null);
                   {resultDetails}
                 </p>
 
-               
+                {extractedText && (
+                  <div className="mt-4 p-4 bg-slate-100 border border-slate-200 rounded-lg">
+                    <h4 className="font-semibold text-slate-700 mb-2">Extracted Text:</h4>
+                    <p className="text-slate-600">{extractedText}</p>
+                  </div>
+                )}
+
 {/* DYNAMIC AI SCORE & HEATMAP */}
                 {anomalyScore !== null && (
                   <div className="mt-5 flex flex-wrap gap-6 items-start">
